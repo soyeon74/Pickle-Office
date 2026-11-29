@@ -427,7 +427,7 @@
   var storedTheme = null;
   try { storedTheme = localStorage.getItem(THEME_KEY); } catch(e){}
   if(storedTheme !== 'wood' && storedTheme !== 'pink'){
-    storedTheme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'wood' : 'wood';
+    storedTheme = 'wood';
   }
 
   function applyTheme(t){
