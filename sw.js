@@ -1,6 +1,6 @@
-/* 먼작귀 비서실 — network-first, cache as fallback */
-var CACHE = 'kd-office-v1';
-var ASSETS = ['./', './index.html', './manifest.json', './office-map.jpg', './icon-512.png', './icon-192.png'];
+/* 먼작귀 비서실 — network-first, cache as fallback (v2: manifest 캐시 무력화) */
+var CACHE = 'kd-office-v2';
+var ASSETS = ['./', './index.html', './manifest.json?v=2', './office-map.jpg', './icon-512.png', './icon-192.png'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); }).then(function(){ return self.skipWaiting(); }));
