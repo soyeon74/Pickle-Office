@@ -1,10 +1,10 @@
-/* 먼작귀 비서실 — network-first, cache as fallback (v3: 전면 리뉴얼 캐시 갱신) */
-var CACHE = 'kd-office-v3';
+/* 먼작귀 비서실 — network-first, cache as fallback (v4: 미래 우체국 오피스 맵) */
+var CACHE = 'kd-office-v4';
 var ASSETS = [
   './',
   './index.html',
-  './manifest.json?v=3',
-  './office-v2.jpg',
+  './manifest.json?v=4',
+  './office-v3.jpg',
   './icon-192.png',
   './icon-512.png'
 ];
