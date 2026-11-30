@@ -19,6 +19,9 @@
 
 ## 실행
 
-GitHub Pages: <https://soyeon74.github.io/pickle-office/>
+GitHub Pages: <https://soyeon74.github.io/Pickle-Office/>
+
+배포는 `gh-pages` 브랜치에서 이뤄집니다(Pages 소스: gh-pages / root).
+`main`을 수정한 뒤에는 `git push origin main:gh-pages` 로 배포 브랜치도 함께 갱신해야 사이트에 반영됩니다.
 
 개인정보(이메일·전화번호·카드·주문번호·주소)는 이 저장소에 포함하지 않습니다.
