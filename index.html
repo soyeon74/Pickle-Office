@@ -181,6 +181,7 @@
     transition:transform .16s cubic-bezier(.2,.8,.3,1),box-shadow .16s;
   }
   .pin i{width:6px;height:6px;border-radius:50%;background:var(--pin,#3f9bea);flex:0 0 6px}
+  .pin::after{content:"";position:absolute;inset:-11px -5px;border-radius:999px}
   .pin:active{transform:translate(-50%,-50%) scale(.93)}
   .pin:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
   .pin.now{box-shadow:0 3px 10px rgba(24,32,42,.22),0 0 0 1.5px color-mix(in srgb, var(--sky) 55%, transparent)}
