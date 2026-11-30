@@ -1,9 +1,21 @@
-/* 먼작귀 비서실 — network-first, cache as fallback (v2: manifest 캐시 무력화) */
-var CACHE = 'kd-office-v2';
-var ASSETS = ['./', './index.html', './manifest.json?v=2', './office-map.jpg', './icon-512.png', './icon-192.png'];
+/* 먼작귀 비서실 — network-first, cache as fallback (v3: 전면 리뉴얼 캐시 갱신) */
+var CACHE = 'kd-office-v3';
+var ASSETS = [
+  './',
+  './index.html',
+  './manifest.json?v=3',
+  './office-v2.jpg',
+  './icon-192.png',
+  './icon-512.png'
+];
 
 self.addEventListener('install', function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); }).then(function(){ return self.skipWaiting(); }));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(function(c){ return c.addAll(ASSETS); })
+      .catch(function(){})
+      .then(function(){ return self.skipWaiting(); })
+  );
 });
 
 self.addEventListener('activate', function(e){
@@ -15,11 +27,13 @@ self.addEventListener('activate', function(e){
 });
 
 self.addEventListener('fetch', function(e){
-  if(e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET') return;
+  var url = new URL(e.request.url);
+  if (url.origin !== location.origin) return;
   e.respondWith(
     fetch(e.request).then(function(res){
       var copy = res.clone();
-      caches.open(CACHE).then(function(c){ c.put(e.request, copy); });
+      caches.open(CACHE).then(function(c){ c.put(e.request, copy); }).catch(function(){});
       return res;
     }).catch(function(){
       return caches.match(e.request).then(function(hit){ return hit || caches.match('./index.html'); });
