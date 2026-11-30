@@ -1,6 +1,6 @@
 {
-  "name": "김대리 비서실",
-  "short_name": "김대리 비서실",
+  "name": "먼작귀 비서실",
+  "short_name": "먼작귀 비서실",
   "description": "소연님 전용 인터랙티브 비서실 대시보드",
   "lang": "ko",
   "start_url": "./index.html",

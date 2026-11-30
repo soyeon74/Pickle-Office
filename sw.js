@@ -1,4 +1,4 @@
-/* 김대리 비서실 — network-first, cache as fallback */
+/* 먼작귀 비서실 — network-first, cache as fallback */
 var CACHE = 'kd-office-v1';
 var ASSETS = ['./', './index.html', './manifest.json', './office-map.jpg', './icon-512.png', './icon-192.png'];
 
